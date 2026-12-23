@@ -8,6 +8,7 @@ datasets/*
 !datasets/cleaned/penguins.csv
 !datasets/raw/
 datasets/raw/*.csv
+!datasets/raw/penguins.csv
 
 /train.py
 /test.py
