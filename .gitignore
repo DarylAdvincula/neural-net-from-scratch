@@ -1,0 +1,14 @@
+# Ignore all snapshots
+snapshots/*
+!snapshots/penguin-classification/
+!snapshots/penguin-classification/*
+
+datasets/*
+!datasets/cleaned/
+!datasets/cleaned/penguins.csv
+!datasets/raw/
+datasets/raw/*.csv
+
+/train.py
+/test.py
+/clean.py
