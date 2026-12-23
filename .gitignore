@@ -13,3 +13,6 @@ datasets/raw/*.csv
 /train.py
 /test.py
 /clean.py
+
+__pycache__/
+*.py[cod]
