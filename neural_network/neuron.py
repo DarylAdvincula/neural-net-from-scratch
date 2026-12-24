@@ -1,7 +1,7 @@
 from typing import Any
 from random import uniform
 
-from activation_functions import ActivationPair, ActivationPairConverter
+from neural_network.activation_functions import ActivationPair, ActivationPairConverter
 
 class Neuron:
     def __init__(self, activation: type[ActivationPair]) -> None:

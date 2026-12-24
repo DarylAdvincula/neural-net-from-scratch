@@ -1,4 +1,3 @@
-
 from math import log
 from abc import ABC, abstractmethod
 

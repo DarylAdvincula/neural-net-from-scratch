@@ -1,10 +1,10 @@
 from typing import Any
 from pathlib import Path
-from optimizers import SGD
 from json import dump, load
 from datetime import datetime
 
-from layer import Layer
+from neural_network.layer import Layer
+from neural_network.optimizers import SGD
 
 
 class NeuralNetwork:

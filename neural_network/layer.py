@@ -1,7 +1,7 @@
 from typing import Any
 
-from neuron import Neuron
-from activation_functions import ActivationPair, ActivationPairConverter
+from neural_network.neuron import Neuron
+from neural_network.activation_functions import ActivationPair, ActivationPairConverter
 
 class Layer:
     def __init__(

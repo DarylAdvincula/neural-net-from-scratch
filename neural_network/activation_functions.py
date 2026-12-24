@@ -1,4 +1,3 @@
-
 from abc import ABC, abstractmethod
 from math import exp, tanh, log1p, erf, pi, sqrt
 
