@@ -1,42 +1,86 @@
 # Neural Network From Scratch
 
-A zero-dependency neural network implementation built entirely with Python's standard library.
+A neural network implementation built from scratch using Python's standard library.
 
-This project explores the fundamentals of neural networks by implementing their core mechanisms from the ground up — without relying on external machine learning frameworks or numerical computing libraries.
+This project explores the fundamental mechanics of neural networks, including neurons, layers, forward propagation, backpropagation, activation functions, loss functions, optimization, and model persistence.
 
-The goal is simple: understand how neural networks actually work by building one.
+Rather than relying on machine learning frameworks, the goal is to understand how these components work by implementing them directly.
 
-## Overview
+## Project Structure
 
-What started as an experiment with individual artificial neurons gradually evolved into a modular neural network implementation capable of training and performing classification tasks.
+```text
+neural-net-from-scratch/
+├── models/
+│   └── penguin_classification/
+│       ├── datasets/
+│       │   ├── cleaned/
+│       │   │   └── penguins.csv
+│       │   └── raw/
+│       │       └── penguins.csv
+│       ├── saves/
+│       │   ├── <timestamp>-scaler.json
+│       │   └── <timestamp>.json
+│       ├── __init__.py
+│       ├── __main__.py
+│       ├── clean.py
+│       ├── test.py
+│       └── train.py
+│
+├── neural_network/
+│   ├── __init__.py
+│   ├── activation_functions.py
+│   ├── layer.py
+│   ├── loss_functions.py
+│   ├── neural_network.py
+│   ├── neuron.py
+│   ├── normalizers.py
+│   └── optimizers.py
+│
+└── .gitignore
+```
 
-Rather than hiding the underlying mechanics behind high-level abstractions, this project implements the essential building blocks explicitly:
+### `neural_network/`
 
-- Neurons and fully connected layers
-- Forward propagation
-- Backpropagation
-- Gradient calculation
-- Activation and loss functions
-- Optimization
-- Model persistence
+Contains the core implementation of the neural network.
 
-The project also includes experiments using real-world datasets to evaluate the implementation beyond simple demonstrations.
+| Module | Responsibility |
+|---|---|
+| `neuron.py` | Individual neuron implementation |
+| `layer.py` | Groups neurons into layers |
+| `neural_network.py` | Network construction, forward propagation, and training |
+| `activation_functions.py` | Activation functions |
+| `loss_functions.py` | Loss calculation |
+| `optimizers.py` | Parameter optimization |
+| `normalizers.py` | Input data normalization |
 
-## Features
+### `models/`
 
-### Neural Network Architecture
+Contains practical experiments built using the neural network implementation.
 
-- Artificial neuron implementation
-- Fully connected layers
-- Configurable network composition
-- Forward propagation
-- Backpropagation
-- Weight and bias gradient calculations
+Currently, the repository includes:
+
+**Penguin Classification**
+
+A multiclass classification experiment using the Palmer Penguins dataset to classify penguins into their respective species.
+
+The experiment includes:
+- Raw and cleaned datasets.
+- Dataset cleaning.
+- Feature normalization.
+- Model training.
+- Model evaluation.
+- Saved model and scaler artifacts.
+
+## Implemented Features
+
+### Neural Network Fundamentals
+- Individual neuron implementation.
+- Layer-based network architecture.
+- Forward propagation.
+- Backpropagation.
+- Gradient calculation and parameter updates.
 
 ### Activation Functions
-
-Implemented activation functions include:
-
 - Linear
 - Binary Step
 - Sigmoid
@@ -50,127 +94,59 @@ Implemented activation functions include:
 - Softmax
 
 ### Loss Functions
-
 - Mean Squared Error (MSE)
 - Categorical Cross-Entropy
 
 ### Optimization
-
 - Stochastic Gradient Descent (SGD)
 
-### Additional Capabilities
+### Data Processing
+- Feature normalization.
+- Dataset cleaning.
 
-- Input data normalization
-- JSON-based model persistence
-- Model saving and restoration
-- Configurable neural network experiments
+### Model Persistence
+- JSON-based model serialization.
+- Saving and loading trained model parameters.
+- Persisting normalization parameters separately.
 
-## Project Structure
+## Requirements
 
-The codebase is organized into two primary directories:
+- Python 3.10 or newer.
+- No third-party dependencies for the core implementation.
 
-```text
-neural-net-from-scratch/
-│
-├── models/
-│
-├── neural_network/
-│
-├── .gitignore
-└── README.md
-```
+## Running the Penguin Classification Experiment
 
-| Directory | Responsibility |
-|---|---|
-| `models/` | Model-related implementations and artifacts |
-| `neural_network/` | Core neural network implementation |
-
-The separation keeps the neural network's underlying implementation distinct from the models built using it.
-
-## Getting Started
-
-### Requirements
-
-- Python 3.10 or newer
-- No third-party dependencies
-
-### Clone the Repository
+Run the experiment from the repository root:
 
 ```bash
-git clone https://github.com/DarylAdvincula/neural-net-from-scratch.git
-
-cd neural-net-from-scratch
+python -m models.penguin_classification
 ```
 
-### Running Experiments
+The experiment package provides an entry point through `__main__.py`.
 
-Explore the model implementations and experiment code inside the repository.
-
-The project is designed to make the underlying neural network components accessible for experimentation and further development.
-
-## Experiments
-
-The implementation has been tested against classification problems using real-world datasets.
-
-### Banknote Authentication
-
-A binary classification experiment using the Banknote Authentication dataset.
-
-The objective is to distinguish authentic and forged banknotes using numerical features extracted from banknote images.
-
-### Palmer Penguins
-
-A multiclass classification experiment using the Palmer Penguins dataset.
-
-The objective is to identify penguin species based on physical measurements.
-
-These experiments demonstrate the implementation's ability to learn from numerical data and perform classification beyond manually constructed examples.
-
-## How Neural Network Training Works
-
-The implementation follows the fundamental neural network training process:
-
-1. **Forward Propagation** — Pass input data through the network to generate predictions.
-2. **Loss Calculation** — Measure the difference between predictions and expected outputs.
-3. **Backpropagation** — Calculate gradients by propagating error information backward through the network.
-4. **Optimization** — Update weights and biases using the calculated gradients.
-5. **Iteration** — Repeat the process to improve the network's predictions.
-
-Each stage is implemented explicitly to make the learning process easier to inspect and understand.
+Individual scripts are also available for dataset cleaning, training, and evaluation.
 
 ## Model Persistence
 
-The project supports saving and restoring trained neural networks through JSON-based serialization.
+Trained model parameters and scaler configurations are stored as JSON files inside the experiment's `saves/` directory.
 
-This allows model configurations and learned parameters to be preserved and reused without training the network again.
+This allows trained models to be loaded without repeating the training process, provided the corresponding model and preprocessing artifacts are available.
 
-## Design Philosophy
+## Project Philosophy
 
 **Build it to understand it.**
 
-This project prioritizes understanding the internal mechanics of neural networks over providing a production-ready machine learning framework.
+This project is an exploration of how neural networks work internally. Every component is implemented to make the underlying mechanics easier to inspect, understand, and experiment with.
 
-Every component exists as an opportunity to explore how neural networks process information, calculate errors, propagate gradients, and learn from data.
+It is an educational project, not a production-ready machine learning framework.
 
-The implementation intentionally avoids external machine learning frameworks and numerical computing libraries.
+## Future Direction
 
-## Project Status
-
-This project is an ongoing exploration of machine learning and neural network fundamentals.
-
-Future development may include:
-
-- Additional optimization algorithms
-- More loss functions
-- Improved initialization strategies
-- Additional neural network architectures
-- Performance improvements
-- A Rust implementation
-
-## License
-
-See the repository for licensing information.
+- Expand the collection of classification experiments.
+- Explore additional neural network architectures.
+- Improve training performance.
+- Port the implementation to Rust.
 
 ---
 
-Built with Python, curiosity, and a lot of experimentation.
+Built from curiosity, experimentation, and a desire to understand machine learning from the ground up.
