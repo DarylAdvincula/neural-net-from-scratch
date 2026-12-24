@@ -1,42 +1,91 @@
-# Neural Net From Scratch
+# Neural Network From Scratch
 
-A zero-dependency neural network implementation built entirely in Python using only the standard library.
+A zero-dependency neural network implementation built entirely with Python's standard library.
 
-This project is an exploration of how neural networks work internally, implementing their fundamental components without relying on external machine learning frameworks or numerical computing libraries.
+This project explores the fundamentals of neural networks by implementing their core mechanisms from the ground up — without relying on external machine learning frameworks or numerical computing libraries.
 
-The goal is to understand the mechanics behind neural networks by building them from the ground up.
+The goal is simple: understand how neural networks actually work by building one.
+
+## Overview
+
+What started as an experiment with individual artificial neurons gradually evolved into a modular neural network implementation capable of training and performing classification tasks.
+
+Rather than hiding the underlying mechanics behind high-level abstractions, this project implements the essential building blocks explicitly:
+
+- Neurons and fully connected layers
+- Forward propagation
+- Backpropagation
+- Gradient calculation
+- Activation and loss functions
+- Optimization
+- Model persistence
+
+The project also includes experiments using real-world datasets to evaluate the implementation beyond simple demonstrations.
 
 ## Features
 
-- **Neurons** — Weighted inputs, biases, activation outputs, and gradient calculations.
-- **Layers** — Groups of neurons with configurable activation functions.
-- **Neural Networks** — Layer composition, forward propagation, and backpropagation.
-- **Activation Functions** — Linear, Binary Step, Sigmoid, Tanh, ReLU, Leaky ReLU, ELU, Softplus, Swish, GELU, and Softmax.
-- **Loss Functions** — Mean Squared Error (MSE) and Categorical Cross-Entropy.
-- **Optimizers** — Stochastic Gradient Descent (SGD).
-- **Normalizers** — Utilities for preparing input data.
-- **Model Persistence** — Save and restore network configurations and learned parameters using JSON.
+### Neural Network Architecture
+
+- Artificial neuron implementation
+- Fully connected layers
+- Configurable network composition
+- Forward propagation
+- Backpropagation
+- Weight and bias gradient calculations
+
+### Activation Functions
+
+Implemented activation functions include:
+
+- Linear
+- Binary Step
+- Sigmoid
+- Tanh
+- ReLU
+- Leaky ReLU
+- ELU
+- Softplus
+- Swish
+- GELU
+- Softmax
+
+### Loss Functions
+
+- Mean Squared Error (MSE)
+- Categorical Cross-Entropy
+
+### Optimization
+
+- Stochastic Gradient Descent (SGD)
+
+### Additional Capabilities
+
+- Input data normalization
+- JSON-based model persistence
+- Model saving and restoration
+- Configurable neural network experiments
 
 ## Project Structure
+
+The codebase is organized into two primary directories:
 
 ```text
 neural-net-from-scratch/
 │
-├── datasets/
-│   ├── cleaned/
-│   └── raw/
+├── models/
 │
-├── snapshots/
-│   └── penguin-classification/
+├── neural_network/
 │
-├── activation_functions.py
-├── layer.py
-├── loss_functions.py
-├── neural_network.py
-├── neuron.py
-├── normalizers.py
-└── optimizers.py
+├── .gitignore
+└── README.md
 ```
+
+| Directory | Responsibility |
+|---|---|
+| `models/` | Model-related implementations and artifacts |
+| `neural_network/` | Core neural network implementation |
+
+The separation keeps the neural network's underlying implementation distinct from the models built using it.
 
 ## Getting Started
 
@@ -45,80 +94,83 @@ neural-net-from-scratch/
 - Python 3.10 or newer
 - No third-party dependencies
 
-### Basic Usage
+### Clone the Repository
 
-Create a simple neural network:
+```bash
+git clone https://github.com/DarylAdvincula/neural-net-from-scratch.git
 
-```python
-from activation_functions import ReLU, Linear
-from layer import Layer
-from neural_network import NeuralNetwork
-
-network = NeuralNetwork()
-
-network.add_layer(Layer(ReLU, 4))
-network.add_layer(Layer(Linear, 2))
-
-inputs = [1.0, 2.0, 3.0]
-
-predictions = network.forward(inputs)
-
-print(predictions)
+cd neural-net-from-scratch
 ```
 
-The network initializes its neuron weights when it first processes an input.
+### Running Experiments
 
-### Training
+Explore the model implementations and experiment code inside the repository.
 
-The core exposes the operations needed to implement a training loop:
+The project is designed to make the underlying neural network components accessible for experimentation and further development.
 
-1. Forward propagation to generate predictions.
-2. Loss calculation to evaluate predictions.
-3. Backpropagation to calculate gradients.
-4. Optimizer updates to adjust weights and biases.
+## Experiments
 
-The training process can be assembled manually using the provided components.
+The implementation has been tested against classification problems using real-world datasets.
 
-## Implemented Components
+### Banknote Authentication
 
-| Component | Responsibility |
-|---|---|
-| `Neuron` | Processes weighted inputs and calculates gradients. |
-| `Layer` | Manages neurons and propagates information. |
-| `NeuralNetwork` | Connects layers and coordinates forward and backward propagation. |
-| `Activation Functions` | Introduces non-linearity and controls neuron outputs. |
-| `Loss Functions` | Measures prediction errors and calculates loss derivatives. |
-| `Optimizers` | Updates network parameters using calculated gradients. |
-| `Normalizers` | Prepares input features for processing. |
+A binary classification experiment using the Banknote Authentication dataset.
+
+The objective is to distinguish authentic and forged banknotes using numerical features extracted from banknote images.
+
+### Palmer Penguins
+
+A multiclass classification experiment using the Palmer Penguins dataset.
+
+The objective is to identify penguin species based on physical measurements.
+
+These experiments demonstrate the implementation's ability to learn from numerical data and perform classification beyond manually constructed examples.
+
+## How Neural Network Training Works
+
+The implementation follows the fundamental neural network training process:
+
+1. **Forward Propagation** — Pass input data through the network to generate predictions.
+2. **Loss Calculation** — Measure the difference between predictions and expected outputs.
+3. **Backpropagation** — Calculate gradients by propagating error information backward through the network.
+4. **Optimization** — Update weights and biases using the calculated gradients.
+5. **Iteration** — Repeat the process to improve the network's predictions.
+
+Each stage is implemented explicitly to make the learning process easier to inspect and understand.
 
 ## Model Persistence
 
-Networks can be saved to and restored from JSON files.
+The project supports saving and restoring trained neural networks through JSON-based serialization.
 
-```python
-# Save a network
-network.save("snapshots/my-experiment")
+This allows model configurations and learned parameters to be preserved and reused without training the network again.
 
-# Restore a network
-restored_network = NeuralNetwork.load("snapshots/my-experiment/model.json")
-```
+## Design Philosophy
 
-The actual filename returned by `save()` is timestamp-based, so use the returned path when loading the saved model.
+**Build it to understand it.**
+
+This project prioritizes understanding the internal mechanics of neural networks over providing a production-ready machine learning framework.
+
+Every component exists as an opportunity to explore how neural networks process information, calculate errors, propagate gradients, and learn from data.
+
+The implementation intentionally avoids external machine learning frameworks and numerical computing libraries.
 
 ## Project Status
 
-This project is actively evolving as I explore machine learning and neural network fundamentals.
+This project is an ongoing exploration of machine learning and neural network fundamentals.
 
-New components, improvements, experiments, and datasets may be introduced as development progresses.
+Future development may include:
 
-**This is an educational project, not a production-ready machine learning framework.**
+- Additional optimization algorithms
+- More loss functions
+- Improved initialization strategies
+- Additional neural network architectures
+- Performance improvements
+- A Rust implementation
 
-## Philosophy
+## License
 
-Build it to understand it.
-
-Rather than treating machine learning as a black box, this project aims to explore the mechanisms responsible for learning, prediction, and optimization through hands-on implementation.
+See the repository for licensing information.
 
 ---
 
-*Built with Python, curiosity, and a lot of experimentation.*
+Built with Python, curiosity, and a lot of experimentation.
